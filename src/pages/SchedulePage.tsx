@@ -169,7 +169,7 @@ export default function SchedulePage() {
         </div>
         <div className="relative z-10 text-center px-4 max-w-3xl mx-auto pt-20">
           <p className="text-orange-500 font-semibold text-xs tracking-[0.2em] uppercase mb-4">November 6-8, 2026</p>
-          <h1 className="text-3xl sm:text-2xl md:text-3xl font-bold text-white mb-4 leading-tight">Conference Schedule</h1>
+          <h1 className="text-3xl sm:text-2xl md:text-3xl font-bold text-white mb-4 leading-tight">2026 Conference Schedule</h1>
           <div className="w-12 h-0.5 bg-orange-500 mx-auto mb-4" />
           <p className="text-sm text-white/50 max-w-lg mx-auto leading-relaxed mb-6">
             Train Together. Grow Stronger. Every session is designed to strengthen communication, resilience, and long-term fire family sustainability.
@@ -199,8 +199,8 @@ export default function SchedulePage() {
               </div>
               <div className="flex flex-col items-center gap-1.5">
                 <Users className="h-4 w-4 text-orange-500" />
-                <p className="font-semibold text-xs">$700 per couple</p>
-                <p className="text-black/50 text-xs">Includes hotel at Tru by Hilton</p>
+                <p className="font-semibold text-xs">2027 registration fees</p>
+                <p className="text-black/50 text-xs">Coming soon!</p>
               </div>
             </div>
           </FadeIn>

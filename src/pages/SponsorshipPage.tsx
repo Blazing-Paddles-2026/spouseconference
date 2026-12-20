@@ -23,7 +23,6 @@ const tiers = [
   {
     name: 'Chief',
     subtitle: 'National Leadership Partner',
-    price: '$5,000',
     featured: true,
     benefits: [
       'Top billing: largest logo placement across conference materials (slides, banners, event signage)',
@@ -36,7 +35,6 @@ const tiers = [
   {
     name: 'Captain',
     subtitle: 'Conference Partner',
-    price: '$2,500',
     featured: false,
     benefits: [
       'Logo placement on conference slideshow and event T-shirts',
@@ -48,7 +46,6 @@ const tiers = [
   {
     name: 'Lieutenant',
     subtitle: 'Supporting Partner',
-    price: '$1,500',
     featured: false,
     benefits: [
       'Enhanced recognition: name + small logo placement on the event slideshow (logo provided by sponsor)',
@@ -59,7 +56,6 @@ const tiers = [
   {
     name: 'Firefighter',
     subtitle: 'Community Supporter',
-    price: '$700',
     featured: false,
     benefits: [
       'Name recognition on event slideshow and social media',
@@ -80,18 +76,21 @@ function SponsorFormSection() {
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
 
-    if (payment === 'card') {
-      const tierLabel = tier === 'chief' ? 'Chief-5000' : tier === 'captain' ? 'Captain-2500' : tier === 'lieutenant' ? 'Lieutenant-1500' : 'Firefighter-700';
-      window.open(`https://roundrockfirefoundation.org/donate?tier=${tierLabel}&name=${encodeURIComponent(String(data.name))}&org=${encodeURIComponent(String(data.organization))}`, '_blank');
-      setSubmitted(true);
-    } else {
-      const tierName = tier === 'chief' ? 'Chief ($5,000)' : tier === 'captain' ? 'Captain ($2,500)' : tier === 'lieutenant' ? 'Lieutenant ($1,500)' : 'Firefighter ($700)';
-      const subject = `Sponsorship Inquiry - ${tierName} - ${data.name}`;
-      const payMethod = payment === 'check' ? 'check' : 'ACH/bank transfer';
-      const body = `Sponsorship Inquiry for 2026 National Spouse Conference%0A%0ATier: ${tierName}%0AName: ${data.name}%0AOrganization: ${data.organization || 'N/A'}%0AEmail: ${data.email}%0APhone: ${data.phone || 'N/A'}%0A%0AI would like to pay by ${payMethod}.%0A%0APlease send me the payment instructions.%0A%0AMailing Address for Checks:%0ARound Rock Fire Foundation%0A797 Sam Bass Road, Suite 204%0ARound Rock, TX 78681`;
-      window.location.href = `mailto:rrfdspouseconference@gmail.com?cc=info@roundrockfirefoundation.org&subject=${encodeURIComponent(subject)}&body=${body}`;
-      setSubmitted(true);
-    }
+    const tierName = tiers.find(item => item.name.toLowerCase() === tier)?.name;
+    if (!tierName) return;
+    const payMethod = payment === 'card' ? 'Credit card' : payment === 'check' ? 'Check' : 'ACH / bank transfer';
+    const subject = `2027 National Spouse Conference sponsorship inquiry - ${tierName}`;
+    const body = [
+      `Please send me the 2027 sponsorship details for the ${tierName} level when they are available.`,
+      '',
+      `Name: ${data.name}`,
+      `Organization: ${data.organization || 'N/A'}`,
+      `Email: ${data.email}`,
+      `Phone: ${data.phone || 'N/A'}`,
+      ...(payment ? [`Preferred payment method: ${payMethod}`] : []),
+    ].join('\r\n');
+    window.location.href = `mailto:rrfdspouseconference@gmail.com?cc=info@roundrockfirefoundation.org&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSubmitted(true);
   };
 
   if (submitted) {
@@ -102,12 +101,10 @@ function SponsorFormSection() {
             <Mail className="h-8 w-8 text-orange-500" />
           </div>
           <h2 className="text-2xl font-bold text-black mb-2">
-            {payment === 'card' ? "You're Almost Done!" : "Thank You!"}
+            Review your inquiry
           </h2>
           <p className="text-black/50 text-sm mb-4">
-            {payment === 'card'
-              ? "A secure donation page has opened in a new tab. Please complete your payment there. We'll email a confirmation within 24 hours."
-              : "Your email has been created with your details and our mailing address (797 Sam Bass Road, Suite 204, Round Rock, TX 78681). Hit send and we'll follow up within 24 hours."}
+            Send the draft from your email app to request 2027 sponsorship details.
           </p>
           <p className="text-orange-500 text-sm font-medium">Questions? rrfdspouseconference@gmail.com</p>
         </FadeIn>
@@ -122,7 +119,7 @@ function SponsorFormSection() {
           <p className="text-orange-500 font-semibold text-xs tracking-[0.2em] uppercase mb-2">Partner With Us</p>
           <h2 className="text-2xl font-bold text-black mb-3">Sponsorship Form</h2>
           <div className="w-10 h-0.5 bg-orange-500 mx-auto mb-3" />
-          <p className="text-black/45 text-xs">Fill out the form below and choose your payment method.</p>
+          <p className="text-black/45 text-xs">Select a partnership tier to request 2027 details by email.</p>
         </FadeIn>
 
         <FadeIn delay={0.1}>
@@ -159,28 +156,24 @@ function SponsorFormSection() {
                   <RadioGroupItem value="chief" id="chief" className="sr-only" />
                   <Label htmlFor="chief" className="cursor-pointer">
                     <p className="font-bold text-black text-sm">Chief</p>
-                    <p className="text-orange-500 text-xs font-semibold">$5,000</p>
                   </Label>
                 </div>
                 <div className={`border rounded-lg p-3 cursor-pointer transition-colors ${tier === 'captain' ? 'border-orange-500 bg-orange-50' : 'border-black/10 hover:border-black/20'}`}>
                   <RadioGroupItem value="captain" id="captain" className="sr-only" />
                   <Label htmlFor="captain" className="cursor-pointer">
                     <p className="font-bold text-black text-sm">Captain</p>
-                    <p className="text-orange-500 text-xs font-semibold">$2,500</p>
                   </Label>
                 </div>
                 <div className={`border rounded-lg p-3 cursor-pointer transition-colors ${tier === 'lieutenant' ? 'border-orange-500 bg-orange-50' : 'border-black/10 hover:border-black/20'}`}>
                   <RadioGroupItem value="lieutenant" id="lieutenant" className="sr-only" />
                   <Label htmlFor="lieutenant" className="cursor-pointer">
                     <p className="font-bold text-black text-sm">Lieutenant</p>
-                    <p className="text-orange-500 text-xs font-semibold">$1,500</p>
                   </Label>
                 </div>
                 <div className={`border rounded-lg p-3 cursor-pointer transition-colors ${tier === 'firefighter' ? 'border-orange-500 bg-orange-50' : 'border-black/10 hover:border-black/20'}`}>
                   <RadioGroupItem value="firefighter" id="firefighter" className="sr-only" />
                   <Label htmlFor="firefighter" className="cursor-pointer">
                     <p className="font-bold text-black text-sm">Firefighter</p>
-                    <p className="text-orange-500 text-xs font-semibold">$700</p>
                   </Label>
                 </div>
               </RadioGroup>
@@ -189,22 +182,20 @@ function SponsorFormSection() {
             {/* Payment Method */}
             {tier && (
               <div>
-                <Label className="text-black text-xs font-semibold mb-2 block">Payment Method *</Label>
-                <RadioGroup value={payment} onValueChange={setPayment} className="space-y-2" required>
+                <Label className="text-black text-xs font-semibold mb-2 block">Preferred payment method (optional)</Label>
+                <RadioGroup value={payment} onValueChange={setPayment} className="space-y-2">
                   <div className={`flex items-center gap-3 border rounded-lg p-3 cursor-pointer transition-colors ${payment === 'card' ? 'border-orange-500 bg-orange-50' : 'border-black/10 hover:border-black/20'}`}>
                     <RadioGroupItem value="card" id="card" className="sr-only" />
                     <CreditCard className="h-5 w-5 text-orange-500 shrink-0" />
                     <Label htmlFor="card" className="cursor-pointer text-sm text-black">
-                      Pay with Credit Card
-                      <p className="text-black/50 text-xs">Secure payment via donation page</p>
+                      Credit Card
                     </Label>
                   </div>
                   <div className={`flex items-center gap-3 border rounded-lg p-3 cursor-pointer transition-colors ${payment === 'check' ? 'border-orange-500 bg-orange-50' : 'border-black/10 hover:border-black/20'}`}>
                     <RadioGroupItem value="check" id="check" className="sr-only" />
                     <Mail className="h-5 w-5 text-orange-500 shrink-0" />
                     <Label htmlFor="check" className="cursor-pointer text-sm text-black">
-                      Pay by Check
-                      <p className="text-black/50 text-xs">We'll send you payment instructions</p>
+                      Check
                     </Label>
                   </div>
                   <div className={`flex items-center gap-3 border rounded-lg p-3 cursor-pointer transition-colors ${payment === 'ach' ? 'border-orange-500 bg-orange-50' : 'border-black/10 hover:border-black/20'}`}>
@@ -212,7 +203,6 @@ function SponsorFormSection() {
                     <Building2 className="h-5 w-5 text-orange-500 shrink-0" />
                     <Label htmlFor="ach" className="cursor-pointer text-sm text-black">
                       ACH / Bank Transfer
-                      <p className="text-black/50 text-xs">We'll send you wiring instructions</p>
                     </Label>
                   </div>
                 </RadioGroup>
@@ -222,10 +212,10 @@ function SponsorFormSection() {
             {/* Submit */}
             <button
               type="submit"
-              disabled={!tier || !payment}
+              disabled={!tier}
               className="w-full bg-orange-500 hover:bg-orange-400 disabled:bg-black/20 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-full text-sm transition-colors"
             >
-              {payment === 'card' ? 'Continue to Payment' : 'Submit Sponsorship Inquiry'}
+              Prepare Sponsorship Inquiry
             </button>
           </form>
         </FadeIn>
@@ -240,7 +230,7 @@ export default function SponsorshipPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
     const prevTitle = document.title;
-    document.title = 'Sponsorship | 2026 RRFF National Spouse Conference';
+    document.title = 'Sponsorship | RRFF National Spouse Conference';
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
     return () => {
@@ -366,7 +356,7 @@ export default function SponsorshipPage() {
             <p className="text-orange-500 font-semibold text-xs tracking-[0.2em] uppercase mb-2">Partnership Tiers</p>
             <h2 className="text-xl sm:text-2xl font-bold text-white mb-3">Choose Your Level of Support</h2>
             <div className="w-10 h-0.5 bg-orange-500 mx-auto mb-3" />
-            <p className="text-white/45 text-sm max-w-md mx-auto">Four partnership levels designed to fit every budget and goal.</p>
+            <p className="text-white/45 text-sm max-w-md mx-auto">2027 sponsorship pricing is coming soon!</p>
           </FadeIn>
 
           <div className="grid sm:grid-cols-2 gap-4">
@@ -378,11 +368,10 @@ export default function SponsorshipPage() {
                       Most Impact
                     </span>
                   )}
-                  <div className="flex items-baseline gap-3 mb-1">
+                  <div className="flex items-baseline gap-3 mb-5">
                     <h3 className="text-xl font-bold text-white">{tier.name}</h3>
                     <p className="text-white/35 text-xs">{tier.subtitle}</p>
                   </div>
-                  <p className="text-3xl font-bold text-orange-500 mb-5">{tier.price}</p>
                   <ul className="space-y-3">
                     {tier.benefits.map((b, bi) => (
                       <li key={bi} className="flex gap-3 text-white/55 text-xs leading-relaxed">

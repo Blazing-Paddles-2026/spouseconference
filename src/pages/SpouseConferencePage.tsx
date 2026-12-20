@@ -432,7 +432,7 @@ export default function SpouseConferencePage() {
             <div className="border-t border-white/10 pt-8 max-w-lg mx-auto text-center">
               <p className="text-orange-500 font-semibold text-xs tracking-[0.2em] uppercase mb-2">Sponsorship Opportunities</p>
               <h3 className="text-xl font-bold text-white mb-2">Partner With Purpose</h3>
-              <p className="text-white/85 text-xs mb-5 max-w-sm mx-auto">From $700 to $5,000 — choose the tier that aligns with your goals and make a lasting impact on fire service families.</p>
+              <p className="text-white/85 text-xs mb-5 max-w-sm mx-auto">2027 sponsorship pricing is coming soon!</p>
               <a href="#/sponsorship">
                 <Button className="bg-orange-500 hover:bg-orange-400 text-white font-semibold px-8 py-5 rounded-full text-sm">View Partnership Tiers <ArrowRight className="ml-2 h-4 w-4" /></Button>
               </a>

@@ -5,7 +5,7 @@ import { isRegistrationOpen, REGISTRATION_URL } from '@/lib/conference';
    AND the approved 2027 form link is configured. Calendar links are separate. */
 export function registerLabel(kind: 'short' | 'long' = 'long') {
   if (isRegistrationOpen()) return kind === 'short' ? 'Register' : 'Register Now';
-  return 'Registration opens April 1st';
+  return 'Registration opens April 1';
 }
 
 export default function RegisterLink({ className, children }: { className?: string; children: ReactNode }) {
