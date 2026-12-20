@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.roundrockfirefoundation.org/sitemap.xml
+Sitemap: https://spouseconference.roundrockfirefoundation.org/sitemap.xml

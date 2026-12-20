@@ -17,7 +17,7 @@ import ContactPage from './pages/ContactPage'
    on a useful page rather than a 404. */
 function MainSiteRedirect({ path }: { path: string }) {
   useEffect(() => {
-    window.location.replace(`https://www.roundrockfirefoundation.org${path}`)
+    window.location.replace(new URL(path, 'https://www.roundrockfirefoundation.org/').href)
   }, [path])
   return (
     <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#888', fontFamily: 'sans-serif' }}>
@@ -73,7 +73,7 @@ export default function App() {
       <Route path="/get-involved"        element={<MainSiteRedirect path="/#/get-involved" />} />
       <Route path="/volunteer"           element={<MainSiteRedirect path="/volunteer/" />} />
       <Route path="/sponsor"             element={<MainSiteRedirect path="/sponsor/" />} />
-      <Route path="/legacy-circle"       element={<MainSiteRedirect path="/legacy-circle/" />} />
+      <Route path="/legacy-circle"       element={<MainSiteRedirect path="/#/the-1884-fund" />} />
       <Route path="/about"               element={<MainSiteRedirect path="/about/" />} />
       <Route path="/donate"              element={<GivingHubRedirect />} />
 
