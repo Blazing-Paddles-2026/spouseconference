@@ -63,7 +63,7 @@ const scheduleDays = [
         period: 'Morning',
         items: [
           { title: 'Hands-On Training Scenarios', desc: 'Continue building skills through immersive training exercises that strengthen couple communication under pressure' },
-          { title: 'Communication & Connection Workshop', desc: 'Interactive session with MotivAction facilitators Jen & Irena focusing on practical communication strategies for fire families' },
+          { title: 'Communication & Connection Workshop', desc: 'Interactive session with MotivAction facilitators Jen & Irina focusing on practical communication strategies for fire families' },
         ],
       },
       {
@@ -136,9 +136,14 @@ export default function SchedulePage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const previousTitle = document.title;
+    document.title = '2026 Schedule Archive | RRFF National Spouse Conference';
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      document.title = previousTitle;
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   const currentDay = scheduleDays[activeDay];
@@ -154,11 +159,8 @@ export default function SchedulePage() {
             <span className="font-bold text-xs text-white tracking-wide hidden sm:inline">NATIONAL SPOUSE CONFERENCE</span>
           </a>
           <div className="flex items-center gap-4">
-            <a href="#/" className="text-white/60 text-xs hover:text-orange-500 transition-colors">Back to Conference</a>
+            <a href="#/" className="text-white/60 text-xs hover:text-orange-500 transition-colors">2027 Conference</a>
             <a href="https://www.roundrockfirefoundation.org/" className="hidden sm:block text-white/60 text-xs hover:text-orange-500 transition-colors">RRFF Home</a>
-            <RegisterLink>
-              <Button className="bg-orange-500 hover:bg-orange-400 text-white font-semibold px-4 py-2 h-8 text-xs rounded-full">{registerLabel('short')}</Button>
-            </RegisterLink>
           </div>
         </div>
       </nav>
@@ -169,16 +171,14 @@ export default function SchedulePage() {
           <div className="absolute inset-0 bg-black/65" />
         </div>
         <div className="relative z-10 text-center px-4 max-w-3xl mx-auto pt-20">
-          <p className="text-orange-500 font-semibold text-xs tracking-[0.2em] uppercase mb-4">November 6-8, 2026</p>
+          <p className="text-orange-500 font-semibold text-xs tracking-[0.2em] uppercase mb-4">Past conference · November 6–8, 2026</p>
           <h1 className="text-3xl sm:text-2xl md:text-3xl font-bold text-white mb-4 leading-tight">2026 Conference Schedule</h1>
           <div className="w-12 h-0.5 bg-orange-500 mx-auto mb-4" />
-          <p className="text-sm text-white/50 max-w-lg mx-auto leading-relaxed mb-6">
-            Train Together. Grow Stronger. Every session is designed to strengthen communication, resilience, and long-term fire family sustainability.
+          <p className="text-sm text-white/90 max-w-lg mx-auto leading-relaxed mb-6">
+            This schedule and the travel details below are from 2026. The 2027 schedule will be announced separately.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <RegisterLink>
-              <Button className="bg-orange-500 hover:bg-orange-400 text-white font-semibold px-6 py-4 rounded-full text-xs">{registerLabel()} <ArrowRight className="ml-2 h-4 w-4" /></Button>
-            </RegisterLink>
+            <a href="#/" className="text-orange-300 underline underline-offset-4 text-sm">View 2027 conference details</a>
           </div>
         </div>
       </section>
@@ -200,8 +200,8 @@ export default function SchedulePage() {
               </div>
               <div className="flex flex-col items-center gap-1.5">
                 <Users className="h-4 w-4 text-orange-500" />
-                <p className="font-semibold text-xs">2027 registration fees</p>
-                <p className="text-black/50 text-xs">Coming soon!</p>
+                <p className="font-semibold text-xs">2026 presenters</p>
+                <p className="text-black/75 text-xs"><a href="#/speakers" className="underline underline-offset-4">View the 2026 speakers</a></p>
               </div>
             </div>
           </FadeIn>
@@ -212,8 +212,8 @@ export default function SchedulePage() {
       <section className="py-8 bg-black">
         <div className="max-w-4xl mx-auto px-4">
           <FadeIn className="text-center mb-6">
-            <p className="text-orange-500 font-semibold text-xs tracking-[0.2em] uppercase mb-2">3 Days of Transformation</p>
-            <h2 className="text-xl sm:text-2xl font-bold text-white mb-3">Your Weekend at a Glance</h2>
+            <p className="text-orange-500 font-semibold text-xs tracking-[0.2em] uppercase mb-2">November 6–8, 2026</p>
+            <h2 className="text-xl sm:text-2xl font-bold text-white mb-3">2026 Daily Schedule</h2>
             <div className="w-10 h-0.5 bg-orange-500 mx-auto" />
           </FadeIn>
 
@@ -222,6 +222,7 @@ export default function SchedulePage() {
               {scheduleDays.map((d, i) => (
                 <button
                   key={i}
+                  aria-pressed={activeDay === i}
                   onClick={() => setActiveDay(i)}
                   className={`py-3 px-2 rounded-xl text-center transition-all ${activeDay === i ? 'bg-orange-500 text-white' : 'bg-white/5 text-white/50 hover:bg-white/10 hover:text-white/80'}`}
                 >
@@ -306,7 +307,7 @@ export default function SchedulePage() {
       <section className="py-8 bg-black">
         <div className="max-w-3xl mx-auto px-4">
           <FadeIn className="text-center mb-4">
-            <p className="text-orange-500 font-semibold text-xs tracking-[0.2em] uppercase mb-2">Logistics</p>
+            <p className="text-orange-500 font-semibold text-xs tracking-[0.2em] uppercase mb-2">2026 Logistics</p>
             <h2 className="text-2xl font-bold text-white mb-3">Meals & Dining</h2>
             <div className="w-10 h-0.5 bg-orange-500 mx-auto mb-3" />
           </FadeIn>
@@ -318,14 +319,14 @@ export default function SchedulePage() {
                   <Utensils className="h-4 w-4 text-orange-500" />
                   <h3 className="font-bold text-white text-sm">Included Meal</h3>
                 </div>
-                <p className="text-white/45 text-xs leading-relaxed">Saturday working lunch is provided during the Retirement Preparation session with Jeff Paull.</p>
+                <p className="text-white/45 text-xs leading-relaxed">The 2026 conference included a Saturday working lunch during Jeff Paull&apos;s retirement preparation session.</p>
               </div>
               <div className="border border-white/10 rounded-2xl p-5">
                 <div className="flex items-center gap-2 mb-3">
                   <Heart className="h-4 w-4 text-orange-500" />
-                  <h3 className="font-bold text-white text-sm">Dietary Restrictions?</h3>
+                  <h3 className="font-bold text-white text-sm">Dietary requests</h3>
                 </div>
-                <p className="text-white/45 text-xs leading-relaxed">Please note them on your registration form. For severe allergies, email <a href="mailto:rrfdspouseconference@gmail.com?cc=info@roundrockfirefoundation.org" className="text-orange-500 hover:underline">rrfdspouseconference@gmail.com</a> at least two weeks before the conference.</p>
+                <p className="text-white/45 text-xs leading-relaxed">Attendees could list dietary restrictions on the 2026 registration form.</p>
               </div>
             </div>
           </FadeIn>
@@ -334,7 +335,7 @@ export default function SchedulePage() {
             <div className="mt-6 border border-white/10 rounded-2xl p-5 text-center">
               <MapPin className="h-5 w-5 text-orange-500 mx-auto mb-2" />
               <h3 className="font-bold text-white text-sm mb-1">Explore Round Rock</h3>
-              <p className="text-white/40 text-xs leading-relaxed max-w-sm mx-auto">All other meals are on your own. We&apos;ll provide recommendations for Round Rock&apos;s best restaurants and dining spots near your hotel.</p>
+              <p className="text-white/40 text-xs leading-relaxed max-w-sm mx-auto">Attendees arranged their other meals in Round Rock.</p>
             </div>
           </FadeIn>
         </div>
@@ -413,7 +414,7 @@ export default function SchedulePage() {
       {/* FINAL CTA */}
       <section className="py-6 bg-white text-black">
         <FadeIn className="max-w-md mx-auto px-4 text-center">
-          <h2 className="text-2xl font-bold text-black mb-2">Ready to Experience This Transformative Weekend?</h2>
+          <h2 className="text-2xl font-bold text-black mb-2">2027 National Spouse Conference</h2>
           <p className="text-black/45 text-sm mb-5">{isRegistrationOpen() ? 'Registration is open. Secure your spot today.' : 'The 2027 conference is November 5\u20137, 2027. Registration opens April 1, 2027.'}</p>
           <RegisterLink>
             <Button className="bg-orange-500 hover:bg-orange-400 text-white font-semibold px-8 py-5 rounded-full text-sm">{registerLabel()} <ArrowRight className="ml-2 h-4 w-4" /></Button>

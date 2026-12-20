@@ -251,6 +251,32 @@ function FadeIn({ children, className = '', delay = 0 }: { children: React.React
 
 export default function SpouseConferencePage() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeMenu = () => setMenuOpen(false);
+    const closeOutside = (event: Event) => {
+      if (event.target instanceof Node && !menuButton.current?.closest('nav')?.contains(event.target)) closeMenu();
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeMenu();
+        menuButton.current?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    window.addEventListener('resize', closeMenu);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('focusin', closeOutside);
+      document.removeEventListener('keydown', closeOnEscape);
+      window.removeEventListener('resize', closeMenu);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -278,18 +304,29 @@ export default function SpouseConferencePage() {
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
           <a href="#/" className="flex items-center gap-3">
             <img src="/images/nsc-logo-white.png" alt="NSC Logo" className="h-8 w-auto" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
-            <span className="font-bold text-xs text-white tracking-wide hidden sm:inline">NATIONAL SPOUSE CONFERENCE</span>
+            <span className="font-bold text-xs text-white tracking-wide hidden xl:inline">NATIONAL SPOUSE CONFERENCE</span>
           </a>
-          <div className="flex items-center gap-4">
-            <a href="#/schedule" className="hidden sm:block text-white/90 text-xs hover:text-orange-500 transition-colors">Schedule</a>
-            <button onClick={() => scrollToSection('speakers')} className="hidden sm:block text-white/90 text-xs hover:text-orange-500 transition-colors cursor-pointer bg-transparent border-0 p-0">Speakers</button>
-            <button onClick={() => scrollToSection('faq')} className="hidden sm:block text-white/90 text-xs hover:text-orange-500 transition-colors cursor-pointer bg-transparent border-0 p-0">FAQs</button>
-            <button onClick={() => scrollToSection('gallery')} className="hidden sm:block text-white/90 text-xs hover:text-orange-500 transition-colors cursor-pointer bg-transparent border-0 p-0">Gallery</button>
-            <a href="https://www.roundrockfirefoundation.org/" className="hidden sm:block text-white/90 text-xs hover:text-orange-500 transition-colors">RRFF Home</a>
+          <div className="flex items-center gap-2 lg:gap-4">
+            <a href="#/schedule" className="hidden lg:block text-white/90 text-xs hover:text-orange-500 transition-colors">2026 Schedule</a>
+            <button onClick={() => scrollToSection('speakers')} className="hidden lg:block text-white/90 text-xs hover:text-orange-500 transition-colors cursor-pointer bg-transparent border-0 p-0">2026 Speakers</button>
+            <button onClick={() => scrollToSection('faq')} className="hidden lg:block text-white/90 text-xs hover:text-orange-500 transition-colors cursor-pointer bg-transparent border-0 p-0">FAQs</button>
+            <button onClick={() => scrollToSection('gallery')} className="hidden lg:block text-white/90 text-xs hover:text-orange-500 transition-colors cursor-pointer bg-transparent border-0 p-0">Gallery</button>
+            <a href="https://www.roundrockfirefoundation.org/" className="hidden lg:block text-white/90 text-xs hover:text-orange-500 transition-colors">RRFF Home</a>
             <RegisterLink>
               <Button className="bg-orange-500 hover:bg-orange-400 text-white font-semibold px-4 py-2 h-8 text-xs rounded-full">{registerLabel('short')}</Button>
             </RegisterLink>
+            <button type="button" className="lg:hidden min-h-11 px-2 text-sm text-white bg-black/65 rounded"
+              aria-expanded={menuOpen} aria-controls="conference-menu" ref={menuButton}
+              onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
           </div>
+        </div>
+        <div id="conference-menu" hidden={!menuOpen} className="lg:hidden bg-black/95 text-white text-sm px-5 pb-3 max-h-[70dvh] overflow-y-auto"
+          onClick={() => setMenuOpen(false)}>
+          <a className="block py-3" href="#/schedule">2026 Schedule</a>
+          <button type="button" className="block py-3" onClick={() => scrollToSection('speakers')}>2026 Speakers</button>
+          <button type="button" className="block py-3" onClick={() => scrollToSection('faq')}>FAQs</button>
+          <button type="button" className="block py-3" onClick={() => scrollToSection('gallery')}>Gallery</button>
+          <a className="block py-3" href="https://www.roundrockfirefoundation.org/">RRFF Home</a>
         </div>
       </nav>
 
@@ -342,9 +379,9 @@ export default function SpouseConferencePage() {
             Using Google Calendar? <a href={CONFERENCE_GCAL} target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300 underline underline-offset-4">Add it here</a>
           </p>
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-white/80 text-xs sm:text-sm">
-            <button onClick={() => scrollToSection('speakers')} className="hover:text-orange-500 transition-colors cursor-pointer bg-transparent border-0 p-0 text-inherit">Meet Our Speakers</button>
+            <button onClick={() => scrollToSection('speakers')} className="hover:text-orange-500 transition-colors cursor-pointer bg-transparent border-0 p-0 text-inherit">2026 Speakers</button>
             <span>&middot;</span>
-            <a href="#/schedule" className="hover:text-orange-500 transition-colors">Schedule & Details</a>
+            <a href="#/schedule" className="hover:text-orange-500 transition-colors">2026 Schedule</a>
             <span>&middot;</span>
             <button onClick={() => scrollToSection('faq')} className="hover:text-orange-500 transition-colors cursor-pointer bg-transparent border-0 p-0 text-inherit">FAQs</button>
           </div>
@@ -673,13 +710,13 @@ export default function SpouseConferencePage() {
       </section>
 
       {/* ═══ SPEAKERS - BLACK BG ═══ */}
-      <section id="speakers" className="py-7 bg-black">
+      <section id="speakers" className="scroll-mt-16 py-7 bg-black">
         <div className="max-w-5xl mx-auto px-4">
           <FadeIn className="text-center mb-5">
-            <p className="text-orange-500 font-semibold text-xs tracking-[0.2em] uppercase mb-2">Meet Your Presenters</p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">Expert Guidance from Fire Service Leaders</h2>
+            <p className="text-orange-500 font-semibold text-xs tracking-[0.2em] uppercase mb-2">Past conference · November 6–8, 2026</p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">2026 Conference Speakers</h2>
             <div className="w-10 h-0.5 bg-orange-500 mx-auto mb-3" />
-            <p className="text-white/85 text-sm max-w-md mx-auto">Industry leaders sharing real-world insights for fire service families.</p>
+            <p className="text-white/85 text-sm max-w-md mx-auto">The 2027 speakers will be announced separately.</p>
           </FadeIn>
 
           <div className="grid sm:grid-cols-2 gap-3 items-stretch">
@@ -856,7 +893,7 @@ export default function SpouseConferencePage() {
       </section>
 
       {/* ═══ FAQ - WHITE BG ═══ */}
-      <section id="faq" className="py-8 bg-white text-black">
+      <section id="faq" className="scroll-mt-16 py-8 bg-white text-black">
         <div className="max-w-5xl mx-auto px-4">
           <FadeIn className="text-center mb-5">
             <p className="text-orange-500 font-semibold text-xs tracking-[0.2em] uppercase mb-2">Got Questions?</p>

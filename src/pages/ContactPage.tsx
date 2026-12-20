@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import {
-  Mail, Clock, Facebook, Instagram, Send, Check,
+  Mail, Clock, Facebook, Instagram, Send,
   ArrowRight,
 } from 'lucide-react';
 import DonateLink from '@/components/DonateLink';
@@ -32,7 +32,7 @@ const subjects = [
 
 export default function ContactPage() {
   const [scrolled, setScrolled] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [draftRequested, setDraftRequested] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -48,45 +48,18 @@ export default function ContactPage() {
     const data = Object.fromEntries(formData.entries());
 
     const subject = `NSC Contact Form: ${data.subject} - ${data.name}`;
-    const body = `Name: ${data.name}%0AEmail: ${data.email}%0APhone: ${data.phone || 'N/A'}%0ASubject: ${data.subject}%0A%0AMessage:%0A${data.message}`;
-    window.location.href = `mailto:info@roundrockfirefoundation.org?cc=info@roundrockfirefoundation.org&subject=${encodeURIComponent(subject)}&body=${body}`;
-    setSubmitted(true);
+    const body = [
+      'Name: ' + data.name,
+      'Email: ' + data.email,
+      'Phone: ' + (data.phone || 'N/A'),
+      'Subject: ' + data.subject,
+      '',
+      'Message:',
+      String(data.message),
+    ].join('\r\n');
+    window.location.href = 'mailto:info@roundrockfirefoundation.org?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    setDraftRequested(true);
   };
-
-  if (submitted) {
-    return (
-      <div className="min-h-screen bg-black text-white">
-        {/* NAV */}
-        <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-black/95 backdrop-blur-sm border-b border-white/10' : 'bg-transparent'}`}>
-          <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-            <a href="#/" className="flex items-center gap-3">
-              <img src="/images/nsc-logo-white.png" alt="NSC Logo" className="h-8 w-auto" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
-              <span className="font-bold text-xs text-white tracking-wide hidden sm:inline">NATIONAL SPOUSE CONFERENCE</span>
-            </a>
-            <div className="flex items-center gap-4">
-              <a href="#/" className="text-white/60 text-xs hover:text-orange-500 transition-colors">Back to Conference</a>
-            </div>
-          </div>
-        </nav>
-
-        <section className="min-h-[80vh] flex items-center justify-center pt-20">
-          <FadeIn className="max-w-md mx-auto px-4 text-center">
-            <div className="w-16 h-16 rounded-full bg-orange-500/10 flex items-center justify-center mx-auto mb-4">
-              <Check className="h-8 w-8 text-orange-500" />
-            </div>
-            <h2 className="text-2xl font-bold text-white mb-2">Message Ready to Send!</h2>
-            <p className="text-white/50 text-sm mb-4">
-              Your email has been created with all your details. Hit send and our team will get back to you within 24-48 hours.
-            </p>
-            <p className="text-orange-500 text-xs font-medium mb-6">info@roundrockfirefoundation.org</p>
-            <a href="#/">
-              <Button className="bg-orange-500 hover:bg-orange-400 text-white font-semibold px-6 py-4 rounded-full text-xs">Back to Conference</Button>
-            </a>
-          </FadeIn>
-        </section>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -129,20 +102,21 @@ export default function ContactPage() {
           <div className="grid md:grid-cols-[1fr_280px] gap-10">
             {/* Form */}
             <FadeIn>
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} onChange={() => setDraftRequested(false)} className="space-y-5">
+                <p className="text-sm text-black/75">This form opens a draft in your email app. Review it and select Send to contact the team.</p>
                 <div>
                   <Label htmlFor="name" className="text-black text-xs font-semibold mb-1.5 block">Your Name *</Label>
-                  <Input id="name" name="name" required className="border-black/15 text-black text-sm rounded-lg h-10" placeholder="Full name" />
+                  <Input id="name" name="name" autoComplete="name" required className="border-black/15 text-black text-sm rounded-lg h-10" placeholder="Full name" />
                 </div>
 
                 <div>
                   <Label htmlFor="email" className="text-black text-xs font-semibold mb-1.5 block">Email Address *</Label>
-                  <Input id="email" name="email" type="email" required className="border-black/15 text-black text-sm rounded-lg h-10" placeholder="you@email.com" />
+                  <Input id="email" name="email" autoComplete="email" type="email" required className="border-black/15 text-black text-sm rounded-lg h-10" placeholder="you@email.com" />
                 </div>
 
                 <div>
                   <Label htmlFor="phone" className="text-black text-xs font-semibold mb-1.5 block">Phone Number <span className="text-black/30 font-normal">(Optional)</span></Label>
-                  <Input id="phone" name="phone" type="tel" className="border-black/15 text-black text-sm rounded-lg h-10" placeholder="(555) 123-4567" />
+                  <Input id="phone" name="phone" autoComplete="tel" type="tel" className="border-black/15 text-black text-sm rounded-lg h-10" placeholder="(555) 123-4567" />
                 </div>
 
                 <div>
@@ -170,8 +144,11 @@ export default function ContactPage() {
                   className="w-full bg-orange-500 hover:bg-orange-400 text-white font-semibold py-3.5 rounded-full text-sm transition-colors flex items-center justify-center gap-2"
                 >
                   <Send className="h-4 w-4" />
-                  Send Message
+                  Prepare Email
                 </button>
+                <p role="status" className="text-sm text-black/75 break-words">
+                  {draftRequested && 'Select Send in your email app. If no draft opened, copy your message and email info@roundrockfirefoundation.org.'}
+                </p>
               </form>
             </FadeIn>
 

@@ -64,9 +64,14 @@ export default function SpeakersPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const previousTitle = document.title;
+    document.title = '2026 Speakers Archive | RRFF National Spouse Conference';
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      document.title = previousTitle;
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   return (
@@ -80,11 +85,8 @@ export default function SpeakersPage() {
             <span className="font-bold text-xs text-white tracking-wide hidden sm:inline">NATIONAL SPOUSE CONFERENCE</span>
           </a>
           <div className="flex items-center gap-4">
-            <a href="#/" className="text-white/60 text-xs hover:text-orange-500 transition-colors">Back to Conference</a>
+            <a href="#/" className="text-white/60 text-xs hover:text-orange-500 transition-colors">2027 Conference</a>
             <a href="https://www.roundrockfirefoundation.org/" className="hidden sm:block text-white/60 text-xs hover:text-orange-500 transition-colors">RRFF Home</a>
-            <RegisterLink>
-              <Button className="bg-orange-500 hover:bg-orange-400 text-white font-semibold px-4 py-2 h-8 text-xs rounded-full">{registerLabel('short')}</Button>
-            </RegisterLink>
           </div>
         </div>
       </nav>
@@ -95,10 +97,11 @@ export default function SpeakersPage() {
           <div className="absolute inset-0 bg-black/65" />
         </div>
         <div className="relative z-10 text-center px-4 max-w-3xl mx-auto pt-20">
-          <p className="text-orange-500 font-semibold text-xs tracking-[0.2em] uppercase mb-4">2026 National Spouse Conference</p>
-          <h1 className="text-3xl sm:text-2xl md:text-3xl font-bold text-white mb-4 leading-tight">Meet Our Speakers</h1>
+          <p className="text-orange-500 font-semibold text-xs tracking-[0.2em] uppercase mb-4">Past conference · November 6–8, 2026</p>
+          <h1 className="text-3xl sm:text-2xl md:text-3xl font-bold text-white mb-4 leading-tight">2026 Conference Speakers</h1>
           <div className="w-12 h-0.5 bg-orange-500 mx-auto mb-4" />
-          <p className="text-sm text-white/50 max-w-lg mx-auto">Industry leaders and experts sharing real-world insights and actionable strategies for fire service families.</p>
+          <p className="text-sm text-white/90 max-w-lg mx-auto">The 2027 speakers will be announced separately.</p>
+          <p className="mt-4"><a href="#/schedule" className="text-orange-300 underline underline-offset-4">View the 2026 schedule</a></p>
         </div>
       </section>
 
@@ -139,13 +142,13 @@ export default function SpeakersPage() {
       {/* CTA */}
       <section className="py-6 bg-neutral-950">
         <FadeIn className="max-w-md mx-auto px-4 text-center">
-          <h2 className="text-xl font-bold text-white mb-2">Join Us in <span className="text-orange-500">Round Rock</span></h2>
-          <p className="text-white/40 text-xs mb-5">Learn from these incredible speakers and strengthen your fire family.</p>
+          <h2 className="text-xl font-bold text-white mb-2">2027 National Spouse Conference</h2>
+          <p className="text-white/85 text-sm mb-5">November 5–7, 2027 in Round Rock, Texas</p>
           <div className="flex flex-wrap justify-center gap-3">
             <RegisterLink>
               <Button className="bg-orange-500 hover:bg-orange-400 text-white font-semibold px-6 py-4 text-xs rounded-full">{registerLabel()} <ArrowRight className="ml-2 h-4 w-4" /></Button>
             </RegisterLink>
-            <a href="mailto:info@roundrockfirefoundation.org?cc=info@roundrockfirefoundation.org">
+            <a href="#/contact">
               <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 px-6 py-4 rounded-full bg-transparent text-xs"><Mail className="mr-2 h-4 w-4" /> Contact</Button>
             </a>
           </div>
