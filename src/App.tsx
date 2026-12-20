@@ -1,5 +1,6 @@
 import { Routes, Route, useLocation } from 'react-router'
 import { useEffect } from 'react'
+import { RRFF_GIVING_URL } from '@/lib/giving'
 
 import SpouseConferencePage from './pages/SpouseConferencePage'
 import SponsorshipPage from './pages/SponsorshipPage'
@@ -23,6 +24,14 @@ function MainSiteRedirect({ path }: { path: string }) {
       Taking you to roundrockfirefoundation.org…
     </div>
   )
+}
+
+// Keep the old donation route usable without prepending the RRFF hostname.
+function GivingHubRedirect() {
+  useEffect(() => {
+    window.location.replace(RRFF_GIVING_URL)
+  }, [])
+  return <p><a href={RRFF_GIVING_URL}>Continue to the CTXCF Giving Hub</a></p>
 }
 
 /* Catch-all — anything we don't explicitly handle goes to the main RRFF
@@ -66,7 +75,7 @@ export default function App() {
       <Route path="/sponsor"             element={<MainSiteRedirect path="/sponsor/" />} />
       <Route path="/legacy-circle"       element={<MainSiteRedirect path="/legacy-circle/" />} />
       <Route path="/about"               element={<MainSiteRedirect path="/about/" />} />
-      <Route path="/donate"              element={<MainSiteRedirect path="https://ctxcf.networkforgood.com/projects/252774-the-round-rock-fire-foundation" />} />
+      <Route path="/donate"              element={<GivingHubRedirect />} />
 
       {/* Any other unknown URL — send to main site home */}
       <Route path="*" element={<CatchAllRedirect />} />

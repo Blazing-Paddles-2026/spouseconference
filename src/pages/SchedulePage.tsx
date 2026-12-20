@@ -6,6 +6,7 @@ import {
   Flame, MessageCircle, Brain, Heart, Star, Utensils,
 } from 'lucide-react';
 import { Sparkles } from 'lucide-react';
+import DonateLink from '@/components/DonateLink';
 import RegisterLink, { registerLabel } from '@/components/RegisterLink';
 import { isRegistrationOpen } from '@/lib/conference';
 
@@ -423,6 +424,7 @@ export default function SchedulePage() {
       {/* FOOTER */}
       <footer className="py-8 bg-black border-t border-white/10">
         <div className="max-w-sm mx-auto px-4 text-center">
+          <DonateLink />
           <a href="#/" className="text-white/30 text-xs hover:text-orange-500 transition-colors">&larr; Back to National Spouse Conference</a>
         </div>
       </footer>

@@ -1,3 +1,4 @@
+import { RRFF_GIVING_URL } from '@/lib/giving'
 import { Mail, Phone, MapPin, Facebook, Instagram } from 'lucide-react'
 
 export default function Footer() {
@@ -85,7 +86,7 @@ export default function Footer() {
             <ul className="space-y-2">
               <li>
                 <a
-                  href="https://ctxcf.networkforgood.com/projects/252774-the-round-rock-fire-foundation"
+                  href={RRFF_GIVING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white/60 hover:text-white text-sm transition-colors"
@@ -162,7 +163,7 @@ export default function Footer() {
       <div className="border-t border-white/5 py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-white/30 text-xs text-center sm:text-left">
-            &copy; 2026 Round Rock Fire Foundation &middot; Gifts made through trusted giving partners
+            &copy; 2026 Round Rock Fire Foundation &middot; Gifts processed by CTXCF
           </p>
           <div className="flex items-center gap-4">
             <a

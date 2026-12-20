@@ -10,6 +10,7 @@ import {
   Mail, Facebook, Instagram, ArrowRight, UsersRound,
   ChevronLeft, Sparkles,
 } from 'lucide-react';
+import DonateLink from '@/components/DonateLink';
 import RegisterLink, { registerLabel } from '@/components/RegisterLink';
 import RegistrationCountdown from '@/components/RegistrationCountdown';
 import ConferencePhotoCarousel from '@/components/ConferencePhotoCarousel';
@@ -933,6 +934,7 @@ export default function SpouseConferencePage() {
       {/* ═══ FOOTER - WHITE BG ═══ */}
       <footer className="py-7 bg-white text-black border-t border-black/10">
         <div className="max-w-sm mx-auto px-4 text-center">
+          <DonateLink lightBackground />
           <p className="text-black font-medium text-sm mb-4">Connect With Us</p>
           <div className="flex justify-center gap-3 mb-6">
             <a href="https://www.facebook.com/profile.php?id=61559803493887" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-black/10 flex items-center justify-center hover:bg-orange-500 hover:border-orange-500 transition-all group">

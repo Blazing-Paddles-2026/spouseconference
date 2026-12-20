@@ -8,6 +8,7 @@ import {
   Mail, Clock, Facebook, Instagram, Send, Check,
   ArrowRight,
 } from 'lucide-react';
+import DonateLink from '@/components/DonateLink';
 import RegisterLink, { registerLabel } from '@/components/RegisterLink';
 
 function FadeIn({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -258,6 +259,7 @@ export default function ContactPage() {
       {/* FOOTER */}
       <footer className="py-8 bg-black border-t border-white/10">
         <div className="max-w-sm mx-auto px-4 text-center">
+          <DonateLink />
           <a href="#/" className="text-white/30 text-xs hover:text-orange-500 transition-colors">&larr; Back to National Spouse Conference</a>
         </div>
       </footer>

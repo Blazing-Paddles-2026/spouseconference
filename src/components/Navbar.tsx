@@ -1,3 +1,4 @@
+import { RRFF_GIVING_URL } from '@/lib/giving'
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router'
 import { Menu, X } from 'lucide-react'
@@ -93,7 +94,7 @@ export default function Navbar() {
               )
             )}
             <a
-              href="https://ctxcf.networkforgood.com/projects/252774-the-round-rock-fire-foundation"
+              href={RRFF_GIVING_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-gold text-[hsl(220,15%,8%)] px-5 py-2 rounded-full text-sm font-semibold hover:bg-[hsl(43,75%,65%)] transition-colors"
@@ -141,7 +142,7 @@ export default function Navbar() {
               )
             )}
             <a
-              href="https://ctxcf.networkforgood.com/projects/252774-the-round-rock-fire-foundation"
+              href={RRFF_GIVING_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="block bg-gold text-[hsl(220,15%,8%)] px-5 py-3 rounded-full text-sm font-semibold text-center mt-4"
