@@ -344,7 +344,7 @@ export default function SponsorshipPage() {
               {[
                 { title: 'Brand Visibility', desc: 'Your logo and story featured across conference materials, social media, and event signage.' },
                 { title: 'Community Connection', desc: 'Connect with fire service families and demonstrate your commitment to first responders.' },
-                { title: 'Tax Deductible', desc: 'The Round Rock Fire Foundation is a 501(c)(3) nonprofit. All contributions are tax-deductible.' },
+                { title: 'Fiscal Sponsorship', desc: 'The Round Rock Fire Foundation is a 501(c)(3) nonprofit fiscally sponsored by Central Texas Community Foundation.' },
               ].map((item, i) => (
                 <div key={i} className="border border-black/10 rounded-2xl p-6 text-center">
                   <div className="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center mx-auto mb-3">
