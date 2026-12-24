@@ -409,7 +409,6 @@ export default function SpouseConferencePage() {
           {/* ─── COMMUNITY & BUSINESS SPONSORS (incl. CRACKYL, same size as the rest) ─── */}
           <FadeIn delay={0.12}>
             <div className="max-w-3xl mx-auto mb-10">
-              <p className="text-center text-white/60 text-[11px] uppercase tracking-[0.2em] mb-5">With Thanks to Our Sponsors</p>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
                 {[
                   { name: 'CRACKYL Magazine — Official Media Sponsor', src: '/images/crackyl-logo-white.svg', href: 'https://crackylmag.com', invert: true },
