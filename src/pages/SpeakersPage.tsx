@@ -86,7 +86,7 @@ export default function SpeakersPage() {
           </a>
           <div className="flex items-center gap-4">
             <a href="#/" className="text-white/60 text-xs hover:text-orange-500 transition-colors">2027 Conference</a>
-            <a href="https://www.roundrockfirefoundation.org/" className="hidden sm:block text-white/60 text-xs hover:text-orange-500 transition-colors">RRFF Home</a>
+            <a href="https://www.roundrockfirefoundation.org/" className="block whitespace-nowrap text-white/60 text-xs hover:text-orange-500 transition-colors">Foundation Home</a>
           </div>
         </div>
       </nav>

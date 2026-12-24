@@ -311,7 +311,7 @@ export default function SpouseConferencePage() {
             <button onClick={() => scrollToSection('speakers')} className="hidden lg:block text-white/90 text-xs hover:text-orange-500 transition-colors cursor-pointer bg-transparent border-0 p-0">2026 Speakers</button>
             <button onClick={() => scrollToSection('faq')} className="hidden lg:block text-white/90 text-xs hover:text-orange-500 transition-colors cursor-pointer bg-transparent border-0 p-0">FAQs</button>
             <button onClick={() => scrollToSection('gallery')} className="hidden lg:block text-white/90 text-xs hover:text-orange-500 transition-colors cursor-pointer bg-transparent border-0 p-0">Gallery</button>
-            <a href="https://www.roundrockfirefoundation.org/" className="hidden lg:block text-white/90 text-xs hover:text-orange-500 transition-colors">RRFF Home</a>
+            <a href="https://www.roundrockfirefoundation.org/" className="hidden lg:block text-white/90 text-xs hover:text-orange-500 transition-colors">Foundation Home</a>
             <RegisterLink>
               <Button className="bg-orange-500 hover:bg-orange-400 text-white font-semibold px-4 py-2 h-8 text-xs rounded-full">{registerLabel('short')}</Button>
             </RegisterLink>
@@ -326,7 +326,7 @@ export default function SpouseConferencePage() {
           <button type="button" className="block py-3" onClick={() => scrollToSection('speakers')}>2026 Speakers</button>
           <button type="button" className="block py-3" onClick={() => scrollToSection('faq')}>FAQs</button>
           <button type="button" className="block py-3" onClick={() => scrollToSection('gallery')}>Gallery</button>
-          <a className="block py-3" href="https://www.roundrockfirefoundation.org/">RRFF Home</a>
+          <a className="block py-3" href="https://www.roundrockfirefoundation.org/">Foundation Home</a>
         </div>
       </nav>
 
